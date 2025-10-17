@@ -1,0 +1,155 @@
+/* Stiluri generale si font */
+body {
+    margin: 0;
+    font-family: 'Comfortaa', cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Paleta de culori pentru fiecare pagina */
+.pagina1 { background: linear-gradient(135deg, #e0c3fc, #8ec5fc); }
+.pagina2 { background: linear-gradient(135deg, #d4fc79, #96e6a1); }
+.pagina3 { background: linear-gradient(135deg, #fceabb, #f8b500); }
+.pagina4 { background: linear-gradient(135deg, #ff9a9e, #fad0c4); }
+
+.mesaj {
+    font-size: 2.5em;
+    color: #333;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.imagine-principala {
+    max-width: 80%;
+    max-height: 50vh;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    margin-bottom: 20px;
+}
+
+/* Pagina 1: Contorul */
+.contor-container {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+}
+
+#afisaj-pupici {
+    font-size: 3em;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 10px 40px;
+    border-radius: 15px;
+    margin: 0 20px;
+    min-width: 150px;
+    transition: background-color 0.3s;
+}
+
+#afisaj-pupici.clickable {
+    cursor: pointer;
+    background-color: #ffaddf;
+}
+
+#buton-plus, #buton-minus {
+    font-size: 3em;
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 0 20px;
+    transition: transform 0.2s;
+}
+
+#buton-plus:hover, #buton-minus:hover {
+    transform: scale(1.2);
+}
+
+#buton-minus.inactiv {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Animatii pentru numere */
+.pop-in { animation: pop-in 0.5s ease-out; }
+@keyframes pop-in {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.pulse-once { animation: pulse-once 0.8s ease-in-out; }
+@keyframes pulse-once {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Pagina 2: Inima pulsatorie */
+.inima-pulsatorie {
+    font-size: 5em;
+    background: none;
+    border: none;
+    cursor: pointer;
+    animation: pulsate 1.5s infinite;
+}
+@keyframes pulsate {
+    0% { transform: scale(1); text-shadow: 0 0 10px #ff0000; }
+    50% { transform: scale(1.2); text-shadow: 0 0 25px #ff0000; }
+    100% { transform: scale(1); text-shadow: 0 0 10px #ff0000; }
+}
+
+/* Pagina 3: Scrisoarea si Tranzitia */
+#buton-scrisoare {
+    font-size: 5em;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+#buton-scrisoare:hover {
+    transform: scale(1.1);
+}
+
+#overlay-tranzitie {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.3);
+    z-index: 100;
+    pointer-events: none;
+    display: none;
+}
+
+/* Inimioare explozive */
+.inima-tranzitie {
+    position: absolute;
+    color: #ff4d6d;
+    font-size: 2em;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 101;
+    animation: zboara-inima 2s forwards;
+}
+
+@keyframes zboara-inima {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+    }
+    10% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(15deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(1.5) rotate(360deg);
+    }
+}
